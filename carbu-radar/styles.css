@@ -1,0 +1,40 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f2f6f6; color: #102c37; font: 1rem/1.5 system-ui, sans-serif; overflow-wrap: anywhere }
+.wrap { width: min(100% - 32px, 840px); margin: auto }
+header { background: #0c303e; color: white; padding: 24px 0 36px }
+.brand { display: flex; align-items: center; gap: 10px; color: #75efbe; font-size: 1.25rem }
+h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.14; letter-spacing: -.035em; margin: 26px 0 }
+form { display: grid; align-items: end; gap: 14px }
+label, dt { font-weight: 600; font-size: .9rem; min-width: 0 }
+input, select, button { width: 100%; min-height: 48px; font: 1rem system-ui; padding: 10px 12px; border: 0; border-radius: 9px; color: #102c37; background: white; margin-top: 5px }
+button { font-weight: 750; cursor: pointer; background: #75efbe }
+button:hover { background: #55dca7 }
+button:disabled { opacity: .7; cursor: wait }
+:focus-visible { outline: 3px solid #eb8c19; outline-offset: 3px }
+[role=status] { font-weight: 600; margin: 24px 0 16px }
+dl, ol { display: grid; gap: 12px; padding: 0 }
+dl div, li { background: white; border: 1px solid #d5e1e2; border-radius: 14px; padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px }
+dl div { justify-content: space-between }
+dl div:first-child { background: #d3faeb; color: #00573e }
+dd, li strong { margin: 0; font-size: 1.25rem; font-weight: 750; letter-spacing: -.03em }
+small, footer { color: #46606a }
+ol { list-style: none; margin-top: 24px }
+li p, li small { width: 100%; margin: 0 }
+li p { font-weight: 600 }
+span { background: #e8eef0; padding: 4px 9px; border-radius: 8px; font-size: .8rem; font-weight: 700 }
+.rank { color: white; background: #103848 }
+.fresh { background: #d6f7e5; color: #075638 }
+.recent { background: #ffefbf; color: #704300 }
+.stale { color: #5a454a }
+.fresh, .recent, .stale, li a { margin-left: auto }
+a { color: #006359; font-weight: 600; text-underline-offset: 3px }
+li a { padding: 10px 0 }
+footer { margin: 32px 0; font-size: .875rem }
+@media (min-width: 660px) {
+  form { grid-template-columns: 2fr 1fr auto }
+  button { width: auto; padding-inline: 24px }
+  dl { grid-template-columns: repeat(3, 1fr) }
+  dl div { display: block }
+  dd, li strong { font-size: 1.55rem }
+  li { padding: 18px 24px }
+}

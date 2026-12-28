@@ -5,8 +5,8 @@
 ---
 
 ## État courant
-- **Version :** `0.1.0-alpha` (Jalon 1 terminé)
-- **Tests :** `npm test` (4/4 tests de fumée verts sur Node 24)
+- **Version :** `0.1.0-alpha` (Jalon 2 terminé)
+- **Tests :** `npm test` (26/26 tests verts sur Node 24)
 - **CI GitHub Actions :** `.github/workflows/carbu-radar-ci.yml`
 - **Sauvegarde miroir :** synchronisation automatique vers GitLab à chaque push sur `main` (`.github/workflows/mirror-gitlab.yml`)
 
@@ -23,7 +23,15 @@
 
 ---
 
-## Cahier des charges pour le Jalon 2 (agent suivant : OpenAI Codex)
+### Jalon 2 - OpenAI Codex (2026-12-28)
+
+- Ajout de `src/api.js` et `src/radar.js` pour interroger le flux officiel, normaliser les stations, classer les prix et calculer la fraîcheur et les économies.
+- Interface mobile dans `index.html`, `styles.css` et `src/app.js` avec six carburants, itinéraires et reprise après erreur.
+- `tests/api.test.js` et `tests/radar.test.js` ajoutent 22 tests. Les 26 tests passent sous Node 24.18.0.
+- Vérification directe du flux Gazole à Lyon (23 stations). Chrome à 360 px avec données simulées, erreur, liste vide et adresse longue contenant du HTML, sans débordement.
+- Pour le Jalon 3, vérifier les requêtes depuis GitHub Pages et la navigation mobile réelle. Les statistiques concernent uniquement les 50 premières stations au maximum. Une date future est signalée comme inconnue.
+
+## Cahier des charges du Jalon 2
 
 ### 1. Contrat API officiel vérifié (OpenDataSoft v2.1)
 - **URL de base** (déjà dans `src/config.js`) :

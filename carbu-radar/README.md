@@ -10,7 +10,7 @@ Ce projet accompagne la série d'articles sur **[Moez Tech Corner](https://moezt
 | Jalon | Agent IA | Rôle | Statut |
 |---|---|---|---|
 | **Jalon 1** | **Google Antigravity** | Harnais Universel (`AGENTS.md` + pointeurs), structure, contrat API vérifié, CI GitHub Actions | ✅ Terminé |
-| **Jalon 2** | **OpenAI Codex** | Reprise à froid via `AGENTS.md` + `MEMORY.md`, implémentation complète du MVP + tests unitaires | ⏳ À venir |
+| **Jalon 2** | **OpenAI Codex** | Reprise à froid via `AGENTS.md` + `MEMORY.md`, implémentation complète du MVP + tests unitaires | ✅ Terminé |
 | **Jalon 3** | **Google Antigravity** | Revue technique, tests de non-régression, déploiement automatique GitHub Pages | ⏳ À venir |
 
 ## Lancer les tests (Node 24+, zéro dépendance)

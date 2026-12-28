@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CarbuRadar · Prix des carburants</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <strong class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="8"/><path d="M16 16 28 4"/><circle cx="16" cy="16" r="2" fill="currentColor"/>
+      </svg>CarbuRadar</strong>
+      <h1>Où faire le plein au meilleur prix ?</h1>
+      <form>
+        <label>Ville, code postal ou département
+          <input id="place" required maxlength="100" placeholder="Lyon, 69001 ou 69" pattern=".*\S.*">
+        </label>
+        <label>Carburant<select id="fuel"></select></label>
+        <button>Rechercher</button>
+      </form>
+    </div>
+  </header>
+  <main class="wrap">
+    <p role="status">Indiquez un lieu pour comparer les prix et repérer les relevés les plus récents.</p>
+    <button id="retry" hidden>Réessayer</button>
+    <section hidden>
+      <dl>
+        <div><dt>Meilleur prix</dt><dd></dd></div>
+        <div><dt>Prix moyen</dt><dd></dd></div>
+        <div><dt>Économie sur 50 L</dt><dd></dd></div>
+      </dl>
+      <small>Écart entre le prix le plus bas et le plus élevé des stations affichées. Jusqu’à 50 stations par recherche.</small>
+      <ol></ol>
+    </section>
+    <footer>Source des prix · <a href="https://data.economie.gouv.fr/explore/dataset/prix-des-carburants-en-france-flux-instantane-v2/">Ministère de l’Économie</a></footer>
+  </main>
+</body>
+</html>
