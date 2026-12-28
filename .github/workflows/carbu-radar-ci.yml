@@ -1,0 +1,32 @@
+name: CarbuRadar CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'carbu-radar/**'
+      - '.github/workflows/carbu-radar-ci.yml'
+  pull_request:
+    paths:
+      - 'carbu-radar/**'
+      - '.github/workflows/carbu-radar-ci.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: carbu-radar
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Run automated tests
+        run: npm test
