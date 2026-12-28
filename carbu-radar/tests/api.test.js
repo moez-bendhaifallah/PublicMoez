@@ -5,7 +5,8 @@ import { API_BASE_URL } from "../src/config.js";
 
 for (const [query, area] of [
   [" 01000 ", 'cp="01000"'], ["75", 'code_departement="75"'],
-  ["974", 'code_departement="974"'], [" Lyon ", 'search(ville, "Lyon")'],
+  ["974", 'code_departement="974"'], ["2a", 'code_departement="2A"'],
+  ["2B", 'code_departement="2B"'], [" Lyon ", 'search(ville, "Lyon")'],
   ["L'Haÿ & Évry+#", `search(ville, "L'Haÿ & Évry+#")`],
   ['a\\") OR true &limit=1', String.raw`search(ville, "a\\\") OR true &limit=1")`]
 ]) {
@@ -18,17 +19,30 @@ for (const [query, area] of [
   });
 }
 
-test("refuse les saisies vides et les champs arbitraires", () => {
+test("refuse les saisies vides, non-chaînes et les champs arbitraires", () => {
   assert.throws(() => buildApiUrl("  ", "e85"), TypeError);
+  assert.throws(() => buildApiUrl(null, "e85"), TypeError);
+  assert.throws(() => buildApiUrl(undefined, "e85"), TypeError);
   assert.throws(() => buildApiUrl("Paris", "prix OR true"), TypeError);
 });
 
 test("fetch reçoit l'URL et restitue les stations", async () => {
   const rows = [{ id: 1 }];
-  assert.deepEqual(await fetchStations("75", "sp98", url => {
+  assert.deepEqual(await fetchStations("75", "sp98", (url, options) => {
     assert.equal(url, buildApiUrl("75", "sp98"));
+    assert.ok(options?.signal instanceof AbortSignal);
     return Response.json({ results: rows });
   }), rows);
+});
+
+test("interrompt proprement une requête bloquée au-delà du timeout", async () => {
+  const hangingRequest = (_url, { signal }) => new Promise((_resolve, reject) => {
+    signal.addEventListener("abort", () => reject(signal.reason || new Error("Aborted")), { once: true });
+  });
+  await assert.rejects(
+    fetchStations("2A", "gazole", hangingRequest, { timeoutMs: 25 }),
+    /Délai dépassé/
+  );
 });
 
 test("propage les erreurs réseau, HTTP, JSON et de structure", async () => {

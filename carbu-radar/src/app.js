@@ -58,7 +58,7 @@ form.onsubmit = async event => {
     const stations = rankStations(rows.map(row => normalizeStation(row, id, now)));
     const summary = summarizeStations(stations);
     if (!summary) {
-      status.textContent = description + " — Aucun prix disponible. Essayez un autre lieu ou carburant.";
+      status.textContent = description + " - Aucun prix disponible. Essayez un autre lieu ou carburant.";
       return;
     }
     best.textContent = formatPrice(summary.min);
@@ -66,7 +66,7 @@ form.onsubmit = async event => {
     savings.textContent = summary.savings.toFixed(2).replace(".", ",") + " €";
     list.replaceChildren(...stations.map(card));
     results.hidden = false;
-    status.textContent = description + " — " + stations.length + (stations.length > 1 ? " stations" : " station");
+    status.textContent = description + " - " + stations.length + (stations.length > 1 ? " stations" : " station");
   } catch {
     status.textContent = "Impossible de charger les prix. Vérifiez votre connexion ou réessayez plus tard.";
     retry.hidden = false;

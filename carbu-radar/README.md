@@ -2,6 +2,9 @@
 
 Mini-application web mobile-first qui interroge l'API officielle ouverte des prix des carburants en France (`data.economie.gouv.fr`) pour afficher rapidement les stations les moins chères avec un indicateur clair de fraîcheur des prix.
 
+👉 **Démo en ligne (déployée en 100 % Cloud via GitHub Pages) :**
+https://moez-bendhaifallah.github.io/PublicMoez/
+
 Ce projet accompagne la série d'articles sur **[Moez Tech Corner](https://moeztechcorner.com)** :
 > *« Zéro SSD, 100 % Cloud : Coder depuis son téléphone avec un Harnais Multi-Agents »*
 
@@ -10,8 +13,8 @@ Ce projet accompagne la série d'articles sur **[Moez Tech Corner](https://moezt
 | Jalon | Agent IA | Rôle | Statut |
 |---|---|---|---|
 | **Jalon 1** | **Google Antigravity** | Harnais Universel (`AGENTS.md` + pointeurs), structure, contrat API vérifié, CI GitHub Actions | ✅ Terminé |
-| **Jalon 2** | **OpenAI Codex** | Reprise à froid via `AGENTS.md` + `MEMORY.md`, implémentation complète du MVP + tests unitaires | ✅ Terminé |
-| **Jalon 3** | **Google Antigravity** | Revue technique, tests de non-régression, déploiement automatique GitHub Pages | ⏳ À venir |
+| **Jalon 2** | **OpenAI Codex** | Reprise à froid via `AGENTS.md` + `MEMORY.md`, implémentation complète du MVP + 22 tests unitaires ([PR #1](https://github.com/moez-bendhaifallah/PublicMoez/pull/1)) | ✅ Terminé |
+| **Jalon 3** | **Google Antigravity** | Revue de code (correction Corse `2A`/`2B` + timeout réseau `AbortController`), tests de non-régression (29 tests verts) et déploiement automatique GitHub Pages | ✅ Terminé |
 
 ## Lancer les tests (Node 24+, zéro dépendance)
 
