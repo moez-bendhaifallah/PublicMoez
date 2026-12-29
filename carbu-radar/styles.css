@@ -29,7 +29,8 @@ span { background: #e8eef0; padding: 4px 9px; border-radius: 8px; font-size: .8r
 .fresh, .recent, .stale, li a { margin-left: auto }
 a { color: #006359; font-weight: 600; text-underline-offset: 3px }
 li a { padding: 10px 0 }
-footer { margin: 32px 0; font-size: .875rem }
+footer { margin: 32px 0; padding-top: 16px; border-top: 1px solid #d5e1e2; font-size: .875rem }
+footer p { margin: 6px 0 }
 @media (min-width: 660px) {
   form { grid-template-columns: 2fr 1fr auto }
   button { width: auto; padding-inline: 24px }

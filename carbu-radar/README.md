@@ -15,6 +15,7 @@ Ce projet accompagne la série d'articles sur **[Moez Tech Corner](https://moezt
 | **Jalon 1** | **Google Antigravity** | Harnais Universel (`AGENTS.md` + pointeurs), structure, contrat API vérifié, CI GitHub Actions | ✅ Terminé |
 | **Jalon 2** | **OpenAI Codex** | Reprise à froid via `AGENTS.md` + `MEMORY.md`, implémentation complète du MVP + 22 tests unitaires ([PR #1](https://github.com/moez-bendhaifallah/PublicMoez/pull/1)) | ✅ Terminé |
 | **Jalon 3** | **Google Antigravity** | Revue de code (correction Corse `2A`/`2B` + timeout réseau `AbortController`), tests de non-régression (29 tests verts) et déploiement automatique GitHub Pages | ✅ Terminé |
+| **Jalon 4** | **Google Antigravity** | Ajout du lien mailto de contact éditeur (`moez.ben@gmail.com`) en pied de page, test de non-régression (30 tests verts), v0.1.1 et déploiement GitHub Pages | ✅ Terminé |
 
 ## Lancer les tests (Node 24+, zéro dépendance)
 

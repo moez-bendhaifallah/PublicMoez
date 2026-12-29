@@ -1,6 +1,6 @@
 {
   "name": "carbu-radar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Mini-application web mobile-first des prix des carburants en France (Open Data) - Vitrine 100 % Cloud & Harnais Multi-Agents.",

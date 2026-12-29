@@ -5,9 +5,9 @@
 ---
 
 ## État courant
-- **Version :** `0.1.0` (MVP en production - 3 jalons terminés)
+- **Version :** `0.1.1` (en production - contact éditeur intégré en pied de page)
 - **URL publique :** https://moez-bendhaifallah.github.io/PublicMoez/
-- **Tests :** `npm test` (29/29 tests verts sur Node 24)
+- **Tests :** `npm test` (30/30 tests verts sur Node 24)
 - **CI & Déploiement GitHub Actions :**
   - `.github/workflows/carbu-radar-ci.yml` (tests automatisés)
   - `.github/workflows/deploy-carbu-radar.yml` (tests + publication statique GitHub Pages)
@@ -39,3 +39,8 @@
   3. **Cohérence typographique :** remplacement des tirets cadratins par des tirets simples dans `src/app.js`.
 - Ajout de 3 tests de non-régression dans `tests/api.test.js` (29/29 tests verts sous Node 24).
 - Activation de **GitHub Pages** (mode workflow) et ajout de `.github/workflows/deploy-carbu-radar.yml` (tests obligatoires -> staging des fichiers statiques uniquement -> déploiement automatique sur `https://moez-bendhaifallah.github.io/PublicMoez/`).
+
+### Jalon 4 - Google Antigravity (2026-12-29)
+- Ajout du lien mailto de contact éditeur (`moez.ben@gmail.com`) dans le pied de page de `index.html` et ajustement de la mise en forme responsive dans `styles.css`.
+- Ajout d'un test de non-régression sur le pied de page dans `tests/smoke.test.js` (30/30 tests verts).
+- Passage en version `0.1.1` et déploiement automatique GitHub Pages via GitHub Actions.
